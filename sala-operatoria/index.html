@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#14191a"><title>Sala operatoria 4</title><link rel="icon" href="data:,">
+<style>
+:root{--osso:#e4dbc4;--bronzo:#b98a55;--notte:#14191a;--carta:#e9e1cb;--inch:#2a2420;--serif:"Iowan Old Style","Palatino Nova",Palatino,"Book Antiqua",Georgia,serif}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{position:fixed;inset:0;overflow:hidden;background:var(--notte);touch-action:none;overscroll-behavior:none;font:500 16px/1.4 ui-rounded,-apple-system,system-ui,sans-serif;color:var(--osso)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}button:focus-visible{outline:3px solid #e6c08d;outline-offset:3px}
+canvas#g{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#hud{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s}#hud.on{opacity:1}#hud.on button,#hud.on #stick{pointer-events:auto}
+#top{position:absolute;left:14px;right:14px;top:calc(12px + env(safe-area-inset-top));display:grid;grid-template-columns:52px 1fr 52px;align-items:start;text-align:center}
+.tondo{width:48px;height:48px;border-radius:50%;background:rgba(12,16,17,.72);display:grid;place-items:center;position:relative}.tondo svg{width:24px;height:24px;fill:none;stroke:var(--osso);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#muto{justify-self:end}#n{position:absolute;right:-3px;top:-3px;min-width:21px;height:21px;padding:0 5px;border-radius:11px;background:var(--bronzo);color:#1c120a;font-size:13px;line-height:21px;font-weight:700}#n:empty{display:none}
+#tempo{font:600 38px/1 var(--serif);font-variant-numeric:tabular-nums lining-nums;text-shadow:0 2px 10px rgba(0,0,0,.7)}#tempo.poco{color:#ff9d7c}
+#pres{width:150px;margin:9px auto 0;display:grid;grid-template-columns:20px 1fr;gap:7px;align-items:center;opacity:.35;transition:opacity .3s}#pres svg{width:20px;height:20px;fill:none;stroke:var(--osso);stroke-width:2}
+#pres div{height:6px;border-radius:3px;background:rgba(10,14,15,.7);overflow:hidden}#pres i{display:block;height:100%;background:#9fd0d6;transform-origin:0 50%;transform:scaleX(0)}#pres.alta i{background:#ff9d7c}
+#stick{position:absolute;left:calc(22px + env(safe-area-inset-left));bottom:calc(30px + env(safe-area-inset-bottom));width:128px;height:128px;border-radius:50%;background:rgba(12,16,17,.46);border:2px solid rgba(228,219,196,.3);touch-action:none}
+#stick:before{content:"";position:absolute;inset:24px;border-radius:50%;border:1.5px dashed rgba(228,219,196,.28)}
+#knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:var(--bronzo);box-shadow:inset 0 2px 3px #e6c08d,inset 0 -5px 8px #6d4522,0 4px 12px rgba(0,0,0,.5)}
+#knob:after{content:"";position:absolute;left:50%;top:50%;width:11px;height:24px;margin:-12px -5.5px;background:radial-gradient(circle at 50% 6px,#1b0d07 5.5px,transparent 6px),linear-gradient(#1b0d07,#1b0d07) 50% 100%/5px 16px no-repeat}
+#azione{position:absolute;right:calc(18px + env(safe-area-inset-right));bottom:calc(62px + env(safe-area-inset-bottom));max-width:min(178px,calc(100vw - 196px));min-height:62px;padding:12px 18px;border-radius:20px;background:var(--osso);color:#1d1a16;font-weight:700;line-height:1.2;text-align:left;box-shadow:0 6px 22px rgba(0,0,0,.45);transform:translateY(16px);opacity:0;visibility:hidden;transition:.16s}
+#azione.on{transform:none;opacity:1;visibility:visible}#azione small{display:block;font-weight:500;font-size:13px;color:#7b3a22;margin-top:2px}#azione:active{background:#fff6df}
+.voce{position:absolute;left:0;top:0;width:max-content;max-width:min(250px,64vw);padding:9px 13px;border-radius:14px;background:#f4efe2;color:#211d19;font-size:15px;line-height:1.3;box-shadow:0 4px 16px rgba(0,0,0,.4);pointer-events:none;will-change:transform}.voce:after{content:"";position:absolute;left:var(--c,50%);bottom:-7px;width:14px;height:14px;margin-left:-7px;background:inherit;transform:rotate(45deg);border-radius:2px}
+#indizio{position:absolute;left:50%;top:calc(104px + env(safe-area-inset-top));width:min(330px,calc(100vw - 44px));padding:15px 18px 17px;background:var(--carta);color:var(--inch);border-radius:4px;box-shadow:0 10px 34px rgba(0,0,0,.5);transform:translate(-50%,-14px) rotate(-1.2deg);opacity:0;visibility:hidden;transition:.22s;text-align:left}
+#indizio.on{transform:translate(-50%,0) rotate(-1.2deg);opacity:1;visibility:visible}#indizio b,.nota b{display:block;font-size:14px;color:#8a4a2b;margin-bottom:4px}#indizio p,.nota p{font:400 18px/1.36 var(--serif)}
+.velo{position:absolute;inset:0;display:none;place-items:center;padding:24px 22px calc(24px + env(safe-area-inset-bottom));background:rgba(12,16,17,.8);overflow:auto}.velo.on{display:grid}
+.foglio{width:min(400px,100%);background:var(--carta);color:var(--inch);padding:28px 26px 26px;border-radius:5px;box-shadow:0 18px 60px rgba(0,0,0,.6)}
+.foglio h1{font:600 30px/1.12 var(--serif);text-wrap:balance}.foglio p{font:400 18px/1.45 var(--serif);margin-top:13px}.foglio p.s{font:500 15px/1.45 ui-rounded,-apple-system,system-ui,sans-serif;color:#5c5146}
+.pieno{display:block;width:100%;margin-top:22px;min-height:56px;padding:12px 16px;border-radius:16px;background:#2b2622;color:var(--osso);font-weight:700;position:relative;overflow:hidden}.pieno[disabled]{opacity:1}.pieno i{position:absolute;inset:0;background:var(--bronzo);transform-origin:0 50%;transform:scaleX(0)}.pieno span{position:relative}
+.nota{padding:13px 0;border-top:1px solid #cdc2a6;margin-top:0}.nota:first-of-type{margin-top:14px}
+#scelta{align-items:end}#scelta .foglio p{margin-top:8px}.due{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.tieni{position:relative;overflow:hidden;min-height:104px;border-radius:16px;background:#2b2622;color:var(--osso);font:600 20px/1.2 var(--serif);padding:12px;touch-action:none}.tieni i{position:absolute;inset:0;background:var(--bronzo);transform:scaleY(0);transform-origin:50% 100%}.tieni span{position:relative}
+.indietro{display:block;margin:16px auto 0;padding:10px 16px;color:#5c5146;font-weight:600}
+#nero{position:absolute;inset:0;background:#0a0d0e;opacity:0;pointer-events:none;transition:opacity 1.4s}#nero.on{opacity:1}
+@media (max-height:520px){.foglio{padding:18px 22px}.foglio p{margin-top:8px;font-size:16px}#indizio{top:70px}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+</style></head><body>
+<div id="hud"><div id="voci"></div>
+ <div id="top"><button class="tondo" id="taccuino" aria-label="Indizi trovati"><svg viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6zM6 3v18M10 8h5M10 12h5"/></svg><span id="n"></span></button>
+  <div><div id="tempo" role="timer">3:00</div><div id="pres" aria-label="Quanto percepiscono la tua presenza"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><div><i></i></div></div></div>
+  <button class="tondo" id="muto" aria-label="Audio"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M17 8.5a5 5 0 0 1 0 7M19.5 6a9 9 0 0 1 0 12"/></svg></button></div>
+ <div id="indizio" role="status"><b></b><p></p></div>
+ <div id="stick" role="application" aria-label="Joystick"><div id="knob"></div></div><button id="azione"></button></div>
+<div id="nero"></div>
+<div class="velo" id="scelta"><div class="foglio"><h1>Elio Serra</h1><p>Tieni premuto per decidere. Non si torna indietro.</p><div class="due"><button class="tieni" data-v="vive"><i></i><span>Lascialo<br>vivere</span></button><button class="tieni" data-v="muore"><i></i><span>Portalo<br>con te</span></button></div><button class="indietro" id="ancora">Continua a cercare</button></div></div>
+<div class="velo" id="note"><div class="foglio"><h1>Cosa sai</h1><div id="lista"></div><button class="pieno" id="chiudi"><span>Torna in sala</span></button></div></div>
+<div class="velo on" id="inizio"><div class="foglio"><h1>Sala operatoria 4</h1><p>Il paziente si chiama Elio Serra. Hai tre minuti. Se vive o se muore, lo decidi tu.</p><p class="s">Nessuno può vederti. Se corri o fai rumore, però, qualcuno può sentirti: a volte è un guaio, a volte è l'unico modo per scoprire qualcosa.</p><p class="s">Se non decidi, sopravvive. L'incarico non si ripete.</p><button class="pieno" id="via" disabled><i></i><span>Preparo la sala…</span></button></div></div>
+<div class="velo" id="fine"><div class="foglio"><h1></h1><p></p><p class="s"></p><button class="pieno" id="rifai"><span>Ricomincia la prova</span></button><p class="s" style="text-align:center">Solo per i test: nel gioco non si potrà.</p></div></div>
+<script type="module" src="main.js"></script></body></html>
